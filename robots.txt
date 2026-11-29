@@ -1,3 +1,4 @@
+# Chainbeat - public site rules
 User-agent: *
 Allow: /
 Disallow: /api/
