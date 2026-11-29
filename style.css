@@ -106,3 +106,5 @@ footer{max-width:1240px;margin:0 auto;padding:8px 16px 36px;color:var(--m);font-
 .big{letter-spacing:-.01em}
 @media(max-width:800px){.nav{flex-wrap:wrap;overflow:visible;gap:4px}.nav button,.nav a{flex:1 1 auto;text-align:center;background:var(--p2)!important;border-radius:10px}.intro{padding:22px 18px 20px}.intro::after{width:100%;opacity:.16}}
 @media(max-width:480px){.nav button,.nav a{padding:8px 6px!important}}
+.about p{font-size:1.02rem;margin:.55em 0;max-width:72ch}
+.about a{color:var(--a)}
