@@ -38,6 +38,16 @@ function listFor(){var q=qtxt.trim().toUpperCase();var l=order.slice();
 function spk(s){var a=spark[s];if(!a)return"";var mn=Math.min.apply(0,a),mx=Math.max.apply(0,a),w=110,h=32,r=mx-mn||1;var pts=a.map(function(v,i){return(i/(a.length-1)*w).toFixed(1)+","+(h-2-(v-mn)/r*(h-4)).toFixed(1)}).join(" ");
   return'<svg class="spark" viewBox="0 0 110 32"><polyline fill="none" stroke="'+(a[a.length-1]>=a[0]?"#16c784":"#ea3943")+'" stroke-width="1.7" stroke-linejoin="round" points="'+pts+'"/></svg>'}
 function isStale(){return Date.now()-lastTick>15000}
+// ---------- about block (same wording as the server-rendered version)
+var aboutSym="",aboutAt=0,MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function aboutBlock(){var d=D[sel];if(!d)return;if(aboutSym===sel&&Date.now()-aboutAt<60000)return;aboutSym=sel;aboutAt=Date.now();
+  var t=tick24&&tick24.symbol===sel+"USDT"?tick24:null,now=new Date(),p=function(x){return("0"+x).slice(-2)},
+  ts=p(now.getUTCHours())+":"+p(now.getUTCMinutes())+" UTC on "+now.getUTCDate()+" "+MON[now.getUTCMonth()]+" "+now.getUTCFullYear(),
+  nm=NAMES[sel]||sel,dir=d.pct>=0?"up":"down",word=d.pct>=0?"up":"down";
+  var vol=d.vol>=1e9?(d.vol/1e9).toFixed(2)+" billion ":d.vol>=1e6?(d.vol/1e6).toFixed(2)+" million ":fv(d.vol)+" ",
+  tr=t&&+t.count>0?" There were "+(+t.count).toLocaleString("en-US")+" separate trades in that period.":"";
+  $("dAbout").innerHTML='<p><b>'+esc(nm)+" ("+sel+")</b> is trading at <b>"+fmt(d.last)+" USDT</b> on Binance at "+ts+", "+word+' <span class="'+dir+'">'+Math.abs(d.pct).toFixed(2)+"%</span> over the past 24 hours. In that period "+sel+" moved between "+fmt(d.low)+" and "+fmt(d.high)+" USDT and "+vol+"USDT changed hands."+tr+" This page carries the live price, a chart from 24 hours to one year, the 24-hour statistics and the latest headlines that mention "+esc(nm)+".</p>"+'<p class="note">Prices come from the Binance public market data feed and refresh about once a second while the page is open. Values are in USDT, a dollar-linked stablecoin, so they are not exactly US dollar prices. For information only, not investment advice.</p><p class="note">New to the numbers? <a href="/learn/how-to-read-a-candlestick-chart">How to read a candlestick chart</a> &middot; <a href="/learn/market-cap-volume-and-24h-change">Market cap, volume and 24h change</a> &middot; <a href="/learn/fees-slippage-and-spread">Fees, spread and slippage</a></p>';
+  $("aName").textContent=nm}
 function table(){
   var l=listFor(),tot=l.length,vis=l.slice(0,shown);
   [].forEach.call(document.querySelectorAll("th.s"),function(th){th.classList.toggle("on",th.dataset.k===sortK);var t=th.textContent.replace(/ [▲▼]$/,"");th.textContent=t+(th.dataset.k===sortK?(sortD<0?" ▼":" ▲"):"")});
@@ -131,7 +141,7 @@ $("pRows").addEventListener("click",function(e){var d=e.target.closest("[data-de
 $("cSwap").onclick=function(){var f=$("cFrom").value;$("cFrom").value=$("cTo").value;$("cTo").value=f;toolsRender()};
 $("navTools").onclick=function(){go("/tools")};
 // ---------- events
-function render(){lastRender=Date.now();if(route==="home"){cards();table()}else if(route==="tools"){toolsRender()}else{head();stats();drawChart()}}
+function render(){lastRender=Date.now();if(route==="home"){cards();table()}else if(route==="tools"){toolsRender()}else{head();stats();drawChart();aboutBlock()}}
 function schedule(){if(pending)return;pending=true;setTimeout(function(){pending=false;render()},Math.max(0,1000-(Date.now()-lastRender)))}
 $("range").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;range=b.dataset.r;[].forEach.call(this.children,function(c){c.className=c===b?"on":""});loadChart()});
 $("ctype").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;ctype=b.dataset.c;[].forEach.call(this.children,function(c){c.className=c===b?"on":""});drawChart()});
