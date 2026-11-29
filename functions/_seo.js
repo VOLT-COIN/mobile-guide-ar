@@ -8,7 +8,7 @@ export async function page(request,env,path,meta,show,about){
   const canon="https://"+HOST+path;
   const at=(k,v)=>({element(e){e.setAttribute(k,v)}});
   const txt=(t)=>({element(e){e.setInnerContent(t)}});
-  const raw=(t)=>({element(e){e.setInnerContent(t,{html:true}})});
+  const raw=(t)=>({element(e){e.setInnerContent(t,{html:true})}});
   let h=new HTMLRewriter().on("title",txt(meta.title)).on('meta[name="description"]',at("content",meta.desc)).on('link[rel="canonical"]',at("href",canon))
    .on('meta[property="og:title"]',at("content",meta.title)).on('meta[property="og:description"]',at("content",meta.desc)).on('meta[property="og:url"]',at("content",canon))
    .on("#home",at("class","home hide")).on("#"+show,at("class","det show"));
